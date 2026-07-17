@@ -1,0 +1,200 @@
+<div class="row-layout dashboard-content-row">
+  <div class="column-layout dashboard-content-column">
+    <div class="column-layout header-title-block">
+      <h3 class="content">
+        Welcome back, Financial Explorer
+      </h3>
+      <p class="content">
+        Here is your wealth status and personal spending analysis today.
+      </p>
+    </div>
+    <div class="row-layout metrics-row">
+      <igx-card class="total-balance-card">
+        <igx-card-header>
+          <div igxCardThumbnail>
+            <igx-avatar shape="circle" class="balance-icon balance-icon_1">
+              <igx-icon class="icon">
+                account_balance_wallet
+              </igx-icon>
+            </igx-avatar>
+          </div>
+          <h3 igxCardHeaderTitle>
+            Total Net Worth
+          </h3>
+          <h5 igxCardHeaderSubtitle>
+        </h5>
+        </igx-card-header>
+        <igx-card-content>
+          <div class="column-layout balance-container">
+            <h3 class="content">
+              $58,240.50
+            </h3>
+            <div class="row-layout growth-container">
+              <p class="ig-typography__subtitle-2 balance-growth">
+                +2.4%
+              </p>
+              <p class="ig-typography__body-2 content">
+                vs last month
+              </p>
+            </div>
+          </div>
+        </igx-card-content>
+      </igx-card>
+      <igx-card class="total-balance-card">
+        <igx-card-header>
+          <div igxCardThumbnail>
+            <igx-avatar shape="circle" class="savings-icon savings-icon_1">
+              <igx-icon class="icon_1">
+                trending_up
+              </igx-icon>
+            </igx-avatar>
+          </div>
+          <h3 igxCardHeaderTitle>
+            Monthly Savings
+          </h3>
+          <h5 igxCardHeaderSubtitle>
+        </h5>
+        </igx-card-header>
+        <igx-card-content>
+          <div class="column-layout balance-container">
+            <h3 class="content">
+              $1,850.00
+            </h3>
+            <div class="row-layout growth-container">
+              <p class="ig-typography__subtitle-2 balance-growth">
+                +12.5%
+              </p>
+              <p class="ig-typography__body-2 content">
+                vs last month
+              </p>
+            </div>
+          </div>
+        </igx-card-content>
+      </igx-card>
+      <igx-card class="total-balance-card">
+        <igx-card-header>
+          <div igxCardThumbnail>
+            <igx-avatar shape="circle" class="credit-icon credit-icon_1">
+              <igx-icon class="icon_2">
+                speed
+              </igx-icon>
+            </igx-avatar>
+          </div>
+          <h3 igxCardHeaderTitle>
+            Credit Score
+          </h3>
+          <h5 igxCardHeaderSubtitle>
+        </h5>
+        </igx-card-header>
+        <igx-card-content>
+          <div class="column-layout balance-container">
+            <h3 class="content">
+              785
+            </h3>
+            <div class="row-layout growth-container">
+              <p class="ig-typography__subtitle-2 balance-growth">
+                +15 pts
+              </p>
+              <p class="ig-typography__body-2 content">
+                Excellent
+              </p>
+            </div>
+          </div>
+        </igx-card-content>
+      </igx-card>
+      <igx-card class="total-balance-card">
+        <igx-card-header>
+          <div igxCardThumbnail>
+            <igx-avatar shape="circle" class="investments-icon investments-icon_1">
+              <igx-icon class="icon_3">
+                show_chart
+              </igx-icon>
+            </igx-avatar>
+          </div>
+          <h3 igxCardHeaderTitle>
+            Total Investments
+          </h3>
+          <h5 igxCardHeaderSubtitle>
+        </h5>
+        </igx-card-header>
+        <igx-card-content>
+          <div class="column-layout balance-container">
+            <h3 class="content">
+              $14,350.25
+            </h3>
+            <div class="row-layout growth-container">
+              <p class="ig-typography__subtitle-2 balance-growth">
+                +8.2%
+              </p>
+              <p class="ig-typography__body-2 content">
+                vs last quarter
+              </p>
+            </div>
+          </div>
+        </igx-card-content>
+      </igx-card>
+    </div>
+    <div class="row-layout statistics-row">
+      <div class="column-layout chart-section-container">
+        <div class="column-layout spending-overview-panel">
+          <div class="column-layout header-title-block">
+            <h5 class="content">
+              Spending Distribution
+            </h5>
+            <p class="ig-typography__body-2 content">
+              A visual analysis of your outgoings by primary categories this month.
+            </p>
+          </div>
+          <igx-category-chart [dataSource]="spendingDataCategories" chartType="column" chartTitle="Monthly Expenditures" xAxisTitle="Category" yAxisTitle="Amount in USD" includedProperties="Category,Amount" computedPlotAreaMarginMode="series" class="spending-categories-chart"></igx-category-chart>
+        </div>
+      </div>
+      <div class="column-layout list-section-container">
+        <div class="column-layout recent-transactions-panel">
+          <div class="column-layout header-title-block">
+            <h5 class="content">
+              Recent Activities
+            </h5>
+            <p class="ig-typography__body-2 content">
+              Review your most immediate banking transactions.
+            </p>
+          </div>
+          <igx-list class="recent-transactions-list">
+            <igx-list-item [selected]="this.recentTransactionsListSelectedItem != null && this.recentTransactionsListSelectedItem === '0'" (click)="recentTransactionsListSelectedItem = '0'">
+              <span igxListThumbnail>
+                <igx-avatar shape="circle" class="entertainment-avatar entertainment-avatar_1">
+                  <igx-icon class="icon_4">
+                    movie
+                  </igx-icon>
+                </igx-avatar>
+              </span>
+              <span igxListLineTitle>Netflix Premium</span>
+              <span igxListLineSubTitle>Subscription Service - Oct 12</span>
+            </igx-list-item>
+            <igx-list-item [selected]="this.recentTransactionsListSelectedItem != null && this.recentTransactionsListSelectedItem === '1'" (click)="recentTransactionsListSelectedItem = '1'">
+              <span igxListThumbnail>
+                <igx-avatar shape="circle" class="entertainment-avatar entertainment-avatar_2">
+                  <igx-icon class="icon_4">
+                    shopping_basket
+                  </igx-icon>
+                </igx-avatar>
+              </span>
+              <span igxListLineTitle>Whole Foods Market</span>
+              <span igxListLineSubTitle>Supermarket Purchase - Oct 11</span>
+            </igx-list-item>
+            <igx-list-item [selected]="this.recentTransactionsListSelectedItem != null && this.recentTransactionsListSelectedItem === '2'" (click)="recentTransactionsListSelectedItem = '2'">
+              <span igxListThumbnail>
+                <igx-avatar shape="circle" class="income-avatar income-avatar_1">
+                  <igx-icon class="icon_5">
+                    work
+                  </igx-icon>
+                </igx-avatar>
+              </span>
+              <span igxListLineTitle>Monthly Salary Direct Deposit</span>
+              <span igxListLineSubTitle>Corporate Payroll - Oct 10</span>
+            </igx-list-item>
+          </igx-list>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

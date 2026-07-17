@@ -1,0 +1,59 @@
+<igx-navbar class="top-bar">
+  <igx-navbar-action>
+    <button igxIconButton="flat" [igxToggleAction]="sidebarNavigation" class="toggle-drawer">
+      <igx-icon>
+        menu
+      </igx-icon>
+    </button>
+  </igx-navbar-action>
+  <igx-navbar-title class="navbar-content">
+    <h6 class="h6">
+      AURA FINTECH
+    </h6>
+    <button igxButton="flat" type="button" class="button-uxzrmp">
+      <igx-icon>
+        help_outline
+      </igx-icon>
+      <span>Support</span>
+    </button>
+    <button igxButton="flat" type="button" class="button-uxzrmp">
+      <igx-icon>
+        security
+      </igx-icon>
+      <span>Security</span>
+    </button>
+  </igx-navbar-title>
+  <button igxIconButton="flat" class="toggle-drawer">
+    <igx-icon>
+      notifications
+    </igx-icon>
+  </button>
+  <button igxIconButton="flat" class="toggle-drawer">
+    <igx-icon>
+      settings
+    </igx-icon>
+  </button>
+  <button igxIconButton="flat" class="toggle-drawer">
+    <igx-icon>
+      power_settings_new
+    </igx-icon>
+  </button>
+</igx-navbar>
+<div class="row-layout navigation-shell-body">
+  <igx-nav-drawer [isOpen]="true" [pin]="true" width="320px" #sidebarNavigation class="sidebar-navigation">
+    <ng-template igxDrawer>
+      <div igxDrawerItem [active]="isActive(`/dashboard`)" [routerLink]="[`/dashboard`]">
+        <span>Dashboard</span>
+      </div>
+      <div igxDrawerItem [active]="isActive(`/accounts-transactions`)" [routerLink]="[`/accounts-transactions`]">
+        <span>Accounts</span>
+      </div>
+      <div igxDrawerItem [active]="isActive(`/budgeting-goals`)" [routerLink]="[`/budgeting-goals`]">
+        <span>Budgeting</span>
+      </div>
+    </ng-template>
+  </igx-nav-drawer>
+  <div class="main-view-container">
+    <router-outlet></router-outlet>
+  </div>
+</div>

@@ -1,0 +1,19 @@
+<div class="row-layout accounts-content-row">
+  <div class="column-layout accounts-content-column">
+    <div class="column-layout accounts-header-title-block">
+      <h3 class="content">
+        Transactions History
+      </h3>
+      <p class="content">
+        Search, filter and audit all records from your linked digital accounts.
+      </p>
+    </div>
+    <igx-grid [data]="bankingDbLedgerLedger" primaryKey="date" [allowFiltering]="true" filterMode="excelStyleFilter" class="transactions-grid">
+      <igx-column field="date" header="Transaction Date" [filterable]="true" [sortable]="true" [selectable]="false"></igx-column>
+      <igx-column field="merchant" header="Merchant / Entity" [filterable]="true" [sortable]="true" [selectable]="false"></igx-column>
+      <igx-column field="category" header="Category" [filterable]="true" [sortable]="true" [selectable]="false"></igx-column>
+      <igx-column field="amount" header="Amount ($)" [filterable]="true" [sortable]="true" [selectable]="false"></igx-column>
+      <igx-column field="account" header="Source Account" [filterable]="true" [sortable]="true" [selectable]="false"></igx-column>
+    </igx-grid>
+  </div>
+</div>
